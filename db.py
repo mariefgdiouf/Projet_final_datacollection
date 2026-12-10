@@ -14,9 +14,18 @@ COLUMNS = ["brand", "model", "year", "condition", "price", "mileage", "transmiss
            "fuel_type", "owner", "img_link", "vehicle_category", "category"]
 
 # table -> fichier CSV nettoye (Selenium) utilise pour remplir la table au premier lancement
+def find_csv(include, exclude=()):
+    """Trouve un CSV du projet par mots-clés dans son nom (peu importe la casse ou le dossier)."""
+    for p in sorted(BASE_DIR.rglob("*.csv")):
+        n = p.name.lower()
+        if all(k in n for k in include) and not any(k in n for k in exclude):
+            return p
+    return DATA_DIR / "introuvable.csv"
+
+
 TABLES = {
-    "dakar_auto": DATA_DIR / "clean_dakar_auto.csv",
-    "gaaraas": DATA_DIR / "clean_gaaraas.csv",
+    "dakar_auto": find_csv(["dakar", "clean"], ["gaaraas"]),
+    "gaaraas": find_csv(["gaaraas", "clean"]),
 }
 
 
