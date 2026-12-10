@@ -15,6 +15,22 @@ import db
 from config import GOOGLE_FORM_URL, KOBO_FORM_URL
 
 st.set_page_config(page_title="Car Listings Dashboard", page_icon="🚗", layout="wide")
+px.defaults.template = "plotly_white"
+px.defaults.color_discrete_sequence = ["#0F766E", "#F59E0B", "#14B8A6", "#E11D48", "#6366F1", "#84CC16"]
+
+st.markdown("""
+<style>
+.block-container {padding-top: 2rem;}
+.hero {background: linear-gradient(120deg, #0F766E, #14B8A6); color: white;
+       padding: 1.4rem 1.8rem; border-radius: 16px; margin-bottom: 1.2rem;}
+.hero h1 {color: white; margin: 0; font-size: 2rem;}
+.hero p {margin: .3rem 0 0; opacity: .9;}
+div[data-testid="stMetric"] {background: #F0FDFA; border: 1px solid #CCFBF1;
+       border-radius: 14px; padding: 14px 16px;}
+section[data-testid="stSidebar"] {border-right: 1px solid #CCFBF1;}
+.stButton > button, .stDownloadButton > button {border-radius: 10px;}
+</style>
+""", unsafe_allow_html=True)
 
 DATA_DIR = Path(__file__).parent / "data"
 
@@ -338,7 +354,11 @@ def page_forms():
 
 # ------------------------------------------------------------------ MAIN
 setup_database()
-st.title("🚗 Car Listings — Dakar-Auto & Gaaraas")
+st.markdown(
+    '<div class="hero"><h1>🚗 Car Listings — Dakar-Auto &amp; Gaaraas</h1>'
+    '<p>Scraping, nettoyage et analyse des annonces automobiles au Sénégal</p></div>',
+    unsafe_allow_html=True,
+)
 PAGES = {
     "Scrape data": page_scrape,
     "Raw data (Web Scraper)": page_raw,
