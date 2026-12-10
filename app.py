@@ -23,13 +23,13 @@ SOURCES = {
         "table": "dakar_auto",
         "url": "https://dakar-auto.com/senegal/voitures-4?&page={}",
         "card": "div.listing-card",
-        "raw": DATA_DIR / "raw_dakar_auto.csv",
+        "raw": DATA_DIR / "dakar_Auto_scraping.csv",
     },
     "Gaaraas": {
         "table": "gaaraas",
         "url": "https://www.gaaraas.com/fr/users/dakar-auto?page={}",
         "card": "a.common-ad-card",
-        "raw": DATA_DIR / "raw_gaaraas.csv",
+        "raw": DATA_DIR / "gaaraas_dakar_auto_scraping.csv",
     },
 }
 TABLE_LABEL = {cfg["table"]: name for name, cfg in SOURCES.items()}
