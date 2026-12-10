@@ -8,14 +8,14 @@ import pandas as pd
 BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR / "data"
 DB_PATH = BASE_DIR / "cars.db"
-SCHEMA_PATH = BASE_DIR / "schema.sql"
+SCHEMA_PATH = next(iter(sorted(BASE_DIR.glob("schema*.sql"))), BASE_DIR / "schema.sql")
 
 COLUMNS = ["brand", "model", "year", "condition", "price", "mileage", "transmission",
            "fuel_type", "owner", "img_link", "vehicle_category", "category"]
 
-# table -> fichier CSV nettoye (Selenium) utilise pour remplir la table au premier lancement
+
 def find_csv(include, exclude=()):
-    """Trouve un CSV du projet par mots-clés dans son nom (peu importe la casse ou le dossier)."""
+    """Trouve un CSV du projet par mots-cles dans son nom (peu importe la casse ou le dossier)."""
     for p in sorted(BASE_DIR.rglob("*.csv")):
         n = p.name.lower()
         if all(k in n for k in include) and not any(k in n for k in exclude):
@@ -23,6 +23,7 @@ def find_csv(include, exclude=()):
     return DATA_DIR / "introuvable.csv"
 
 
+# table -> fichier CSV nettoye (Selenium) utilise pour remplir la table au premier lancement
 TABLES = {
     "dakar_auto": find_csv(["dakar", "clean"], ["gaaraas"]),
     "gaaraas": find_csv(["gaaraas", "clean"]),
